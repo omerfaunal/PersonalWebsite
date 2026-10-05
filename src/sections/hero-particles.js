@@ -1,6 +1,8 @@
 // ─── Hero — Typographic Particle System ───
 // Samples pixel data from rendered text and drives each pixel as a spring particle.
 // Hover scatters; click explodes; particles always return home.
+// The real <span> text stays in the DOM (for SEO / screen readers) and is only
+// made transparent once the canvas has taken over.
 
 export function initNameParticles() {
   const canvas = document.getElementById('name-canvas');
@@ -8,42 +10,43 @@ export function initNameParticles() {
   if (!canvas || !sourceSpan) return;
 
   const ctx = canvas.getContext('2d');
-  const TEXT = 'Omer Faruk Unal.';
+  const headline = sourceSpan.parentElement;
+  const TEXT = sourceSpan.textContent.trim();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ── Colors from the design system ──
   const C_PRIMARY   = { r: 27,  g: 67,  b: 50  }; // forest-dk
   const C_SECONDARY = { r: 45,  g: 106, b: 79  }; // forest
   const C_ACCENT    = { r: 82,  g: 183, b: 136 }; // moss
 
+  const PAD = 24; // room for particles to scatter past the glyph edges
+
   let particles = [];
-  let W = 0, H = 0;
+  let W = 0, H = 0, dpr = 1;
+  let SIZE = 1.6;
   let mouse = { x: -9999, y: -9999 };
   let exploding = false;
-  let raf = null;
   let ready = false;
+  let visible = true;
 
-  // ── Particle class ──
   class Particle {
     constructor(homeX, homeY, color) {
-      this.hx = homeX;  // target x
-      this.hy = homeY;  // target y
-      this.x  = Math.random() * W;
-      this.y  = Math.random() * -50 - 10; // fall in from top
+      this.hx = homeX;
+      this.hy = homeY;
+      this.x  = reduceMotion ? homeX : Math.random() * W;
+      this.y  = reduceMotion ? homeY : Math.random() * H;
       this.vx = 0;
       this.vy = 0;
-      this.color = color;
-      this.size = 1.6;
-      this.arrived = false;
+      this.color = `rgba(${color.r},${color.g},${color.b},${color.a})`;
     }
 
     update() {
-      // Mouse interaction
       const dx = this.x - mouse.x;
       const dy = this.y - mouse.y;
       const distSq = dx * dx + dy * dy;
-      const HOVER_R = 90;
+      const HOVER_R = 80;
 
-      if (distSq < HOVER_R * HOVER_R) {
+      if (distSq < HOVER_R * HOVER_R && distSq > 0.01) {
         const dist = Math.sqrt(distSq);
         const force = (HOVER_R - dist) / HOVER_R;
         const repelStr = exploding ? 18 : 4;
@@ -51,7 +54,6 @@ export function initNameParticles() {
         this.vy += (dy / dist) * force * repelStr;
       }
 
-      // Spring back to home
       const STIFFNESS = exploding ? 0.012 : 0.06;
       const DAMPING   = exploding ? 0.90  : 0.80;
       this.vx += (this.hx - this.x) * STIFFNESS;
@@ -63,77 +65,73 @@ export function initNameParticles() {
     }
 
     draw() {
-      const { r, g, b, a } = this.color;
-      ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
-      ctx.fillRect(this.x - this.size * 0.5, this.y - this.size * 0.5, this.size, this.size);
+      ctx.fillStyle = this.color;
+      ctx.fillRect(this.x - SIZE / 2, this.y - SIZE / 2, SIZE, SIZE);
     }
   }
 
-  // ── Sample text pixels ──
-  function sampleParticles(width, height, fontSize) {
+  function pickColor(x) {
+    // Left-to-right sweep: dark forest → forest → moss
+    const t = x / W;
+    if (t < 0.55) return { ...C_PRIMARY,   a: 0.92 };
+    if (t < 0.85) return { ...C_SECONDARY, a: 0.88 };
+    return               { ...C_ACCENT,    a: 0.85 };
+  }
+
+  function setup() {
+    const style = getComputedStyle(sourceSpan);
+    const fs = parseFloat(style.fontSize);
+    const lineH = parseFloat(style.lineHeight) || fs * 1.1;
+    const font = `${style.fontWeight} ${fs}px ${style.fontFamily}`;
+
+    // Measure text with the same font the span uses
     const off = document.createElement('canvas');
-    off.width  = width;
-    off.height = height;
     const oc = off.getContext('2d');
+    oc.font = font;
+    const m = oc.measureText(TEXT);
+    const ascent  = m.fontBoundingBoxAscent  ?? fs * 0.9;
+    const descent = m.fontBoundingBoxDescent ?? fs * 0.25;
 
-    oc.clearRect(0, 0, width, height);
+    W = Math.ceil(m.width + PAD * 2);
+    H = Math.ceil(lineH + PAD * 2);
+
+    // CSS inline layout: the font's content area is centred inside the line box
+    const baseline = PAD + (lineH - (ascent + descent)) / 2 + ascent;
+
+    off.width = W;
+    off.height = H;
+    oc.font = font;
     oc.fillStyle = '#000';
-    oc.font = `900 ${fontSize}px 'Playfair Display', serif`;
-    oc.textBaseline = 'top';
+    oc.textBaseline = 'alphabetic';
+    oc.fillText(TEXT, PAD, baseline);
 
-    // Center text in offscreen canvas
-    const textW = oc.measureText(TEXT).width;
-    const startX = (width - textW) / 2;
-    oc.fillText(TEXT, startX, 4);
-
-    const data = oc.getImageData(0, 0, width, height).data;
-    const pts  = [];
-    const STEP = 3; // sample every N px (lower = more particles)
-
-    for (let y = 0; y < height; y += STEP) {
-      for (let x = 0; x < width; x += STEP) {
-        const idx = (y * width + x) * 4;
-        if (data[idx + 3] > 80) { // alpha threshold
-          pts.push({ x, y });
-        }
+    const data = oc.getImageData(0, 0, W, H).data;
+    const STEP = fs < 48 ? 2 : 3;
+    SIZE = STEP === 2 ? 1.5 : 2;
+    const pts = [];
+    for (let y = 0; y < H; y += STEP) {
+      for (let x = 0; x < W; x += STEP) {
+        if (data[(y * W + x) * 4 + 3] > 80) pts.push({ x, y });
       }
     }
-    return pts;
-  }
 
-  function pickColor(i, total) {
-    const t = i / total;
-    if (t < 0.5)  return { r: C_PRIMARY.r,   g: C_PRIMARY.g,   b: C_PRIMARY.b,   a: 0.9 };
-    if (t < 0.8)  return { r: C_SECONDARY.r, g: C_SECONDARY.g, b: C_SECONDARY.b, a: 0.85 };
-    return             { r: C_ACCENT.r,    g: C_ACCENT.g,    b: C_ACCENT.b,    a: 0.8 };
-  }
-
-  // ── Setup ──
-  function setup() {
-    // Canvas matches the span's bounding box
-    const rect = sourceSpan.getBoundingClientRect();
-    const parentRect = canvas.parentElement.getBoundingClientRect();
-
-    // Font size from computed style of the source span
-    const fs = parseFloat(getComputedStyle(sourceSpan).fontSize);
-    const padding = 6;
-    W = canvas.width  = Math.max(1, Math.round(rect.width  + padding * 2));
-    H = canvas.height = Math.max(1, Math.round(fs * 1.5));
-
-    // Position canvas exactly over the span
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width  = W * dpr;
+    canvas.height = H * dpr;
     canvas.style.width  = W + 'px';
     canvas.style.height = H + 'px';
+    canvas.style.left = sourceSpan.offsetLeft - PAD + 'px';
+    canvas.style.top  = sourceSpan.offsetTop  - PAD + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const pts = sampleParticles(W, H, fs);
-
-    particles = pts.map((p, i) => new Particle(p.x, p.y, pickColor(i, pts.length)));
+    particles = pts.map(p => new Particle(p.x, p.y, pickColor(p.x)));
+    headline.classList.add('has-particles');
     ready = true;
   }
 
-  // ── Animate ──
   function animate() {
-    raf = requestAnimationFrame(animate);
-    if (!ready) return;
+    requestAnimationFrame(animate);
+    if (!ready || !visible) return;
     ctx.clearRect(0, 0, W, H);
     for (const p of particles) {
       p.update();
@@ -141,7 +139,6 @@ export function initNameParticles() {
     }
   }
 
-  // ── Mouse ──
   function updateMouse(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
     mouse.x = clientX - rect.left;
@@ -149,43 +146,35 @@ export function initNameParticles() {
   }
 
   document.addEventListener('mousemove', e => updateMouse(e.clientX, e.clientY));
-
-  // Touch support
   document.addEventListener('touchmove', e => {
     const t = e.touches[0];
     updateMouse(t.clientX, t.clientY);
   }, { passive: true });
+  document.addEventListener('touchend', () => { mouse.x = mouse.y = -9999; });
 
   canvas.addEventListener('click', () => {
     exploding = true;
     setTimeout(() => { exploding = false; }, 900);
   });
+  canvas.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
 
-  canvas.addEventListener('mouseleave', () => {
-    mouse.x = -9999; mouse.y = -9999;
-  });
+  // Pause when the hero is off screen
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
 
-  // ── Font loading guard ──
-  // Use FontFace API to ensure Playfair Display is loaded before sampling
-  function init() {
-    // Check if font is already loaded
-    if (document.fonts && document.fonts.check("900 16px 'Playfair Display'")) {
-      setup();
-    } else if (document.fonts) {
-      document.fonts.ready.then(setup);
-    } else {
-      // Fallback: small delay if FontFace API unavailable
-      setTimeout(setup, 300);
-    }
-    animate();
-  }
-
-  // Resize
   let resizeTimer;
+  let lastWidth = window.innerWidth;
   window.addEventListener('resize', () => {
+    if (window.innerWidth === lastWidth) return; // ignore mobile URL-bar resizes
+    lastWidth = window.innerWidth;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => { ready = false; setup(); }, 200);
   });
 
-  init();
+  // Wait for Playfair Display before sampling glyphs
+  const start = () => { setup(); animate(); };
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load("900 48px 'Playfair Display'").then(start, start);
+  } else {
+    setTimeout(start, 300);
+  }
 }

@@ -4,63 +4,42 @@ export function initNav() {
   const hamburger = document.getElementById('nav-hamburger');
   const drawer    = document.getElementById('nav-drawer');
   const overlay   = document.getElementById('nav-overlay');
+  const island    = document.querySelector('.nav-island');
 
   // Mobile drawer
   if (hamburger && drawer && overlay) {
-    hamburger.addEventListener('click', () => {
-      const open = drawer.classList.toggle('open');
+    const setOpen = (open) => {
+      drawer.classList.toggle('open', open);
       hamburger.classList.toggle('active', open);
       overlay.classList.toggle('active', open);
+      hamburger.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
-    });
+    };
 
-    overlay.addEventListener('click', closeDrawer);
-
-    drawer.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', closeDrawer);
-    });
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeDrawer();
-    });
+    hamburger.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+    overlay.addEventListener('click', () => setOpen(false));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
   }
 
-  function closeDrawer() {
-    drawer.classList.remove('open');
-    hamburger.classList.remove('active');
-    overlay.classList.remove('active');
-    document.body.style.overflow = '';
+  // Slightly more solid nav once the page has scrolled
+  if (island) {
+    const onScroll = () => island.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
-  // Active section highlighting in nav
-  const sections = document.querySelectorAll('section[id], div[id]');
+  // Active section highlighting
   const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
-
   const obs = new IntersectionObserver(
     (entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          navAnchors.forEach(a => {
-            const match = a.getAttribute('href') === `#${id}`;
-            a.style.color = match ? 'var(--forest)' : '';
-            a.style.background = match ? 'rgba(45,106,79,0.08)' : '';
-          });
-        }
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
       });
     },
-    { threshold: 0.4 }
+    { rootMargin: '-45% 0px -50% 0px' }
   );
-  sections.forEach(s => obs.observe(s));
-
-  // Smooth scroll for all anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', function(e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
+  document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
 }
