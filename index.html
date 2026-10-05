@@ -2,208 +2,191 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Omer Faruk Unal — Computer Engineer · Cambridge</title>
-    <meta name="description" content="Computer engineer and Cambridge MPhil student. Building fast systems, solving hard problems, and running long distances." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Omer Faruk Unal – Software Engineer</title>
+    <meta name="description" content="Omer Faruk Unal is a software engineer and MPhil student in Scientific Computing at the University of Cambridge, working on high-performance computing, numerical methods and backend systems." />
+    <meta name="author" content="Omer Faruk Unal" />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Omer Faruk Unal – Software Engineer" />
+    <meta property="og:description" content="Software engineer and MPhil student in Scientific Computing at the University of Cambridge." />
+    <meta property="og:image" content="/assets/photo.jpeg" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Omer Faruk Unal",
+        "jobTitle": "Software Engineer",
+        "email": "mailto:omerfaunal@outlook.com",
+        "image": "/assets/photo.jpeg",
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "University of Cambridge" },
+          { "@type": "CollegeOrUniversity", "name": "Boğaziçi University" }
+        ],
+        "sameAs": [
+          "https://github.com/omerfaunal",
+          "https://linkedin.com/in/omerfaunal"
+        ]
+      }
+    </script>
   </head>
   <body>
-
-    <!-- ─── Floating Island Navigation ─── -->
-    <div class="nav-wrap" id="nav-wrap">
-      <nav class="nav-island" id="nav-island">
-        <a href="#hero" class="nav-logo">ö.</a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#hero">Home</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <!-- <li><a href="#notebook">Notebook</a></li> -->
-          <li><a href="#contact" class="nav-link--cta">Contact</a></li>
-        </ul>
-        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
-    </div>
-    <!-- Mobile drawer -->
-    <div class="nav-drawer" id="nav-drawer">
-      <ul>
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#notebook">Notebook</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div class="nav-overlay" id="nav-overlay"></div>
-
-    <!-- ─── HERO ─── -->
-    <section id="hero" class="hero-section">
-      <canvas id="hero-canvas"></canvas>
-      <div class="hero-inner">
-        <div class="hero-text">
-          <div class="hero-badge">
-            <span class="hero-badge__dot"></span>
-            MPhil · University of Cambridge
-          </div>
-          <h1 class="hero-headline">
-            <!-- Canvas replaces static text; hidden span keeps font loaded for sampling -->
-            <span class="hero-name hero-name--hidden" id="hero-name-source" aria-hidden="true">Omer Faruk Unal.</span>
-            <canvas id="name-canvas" class="hero-name-canvas" aria-label="Omer Faruk Unal."></canvas>
-            <span class="hero-line hero-line--main">Software</span>
-            <span class="hero-line hero-line--main hero-line--accent">Engineer.</span>
-          </h1>
-          <p class="hero-tagline">
-            I build low-latency systems, tackle hard numerical problems, and ship products people actually use.
+    <main>
+      <header class="intro">
+        <img class="photo" src="/assets/photo.jpeg" alt="Omer Faruk Unal" width="96" height="96" />
+        <div>
+          <h1>Omer Faruk Unal</h1>
+          <p class="lede">
+            Software engineer. MPhil student in Scientific Computing at the
+            University of Cambridge, working on high-performance computing and
+            numerical methods. Previously I built backend, data and LLM systems
+            at WorkmateLabs and Invent Analytics.
           </p>
-          <div class="hero-cta">
-            <a href="#experience" class="btn btn--primary">View Work</a>
-            <a href="#contact" class="btn btn--ghost">Get in Touch
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-photo-frame">
-            <div class="hero-photo-inner">
-              <div class="hero-photo-placeholder">
-                <img src="/assets/photo.jpeg" alt="Profile Photo" />
-              </div>
-            </div>
-          </div>
-          <div class="hero-orbit hero-orbit--1"></div>
-          <div class="hero-orbit hero-orbit--2"></div>
-          <div class="hero-orbit-dot hero-orbit-dot--1"></div>
-          <div class="hero-orbit-dot hero-orbit-dot--2"></div>
-        </div>
-      </div>
-      <div class="scroll-cue" id="scroll-cue">
-        <div class="scroll-cue__mouse"><div class="scroll-cue__wheel"></div></div>
-      </div>
-    </section>
-
-    <!-- ─── EXPERIENCE ─── -->
-    <section id="experience" class="page-section">
-      <div class="section-inner">
-        <div class="section-header">
-          <p class="section-eyebrow">Where I've Worked</p>
-          <h2 class="section-title">Experience</h2>
-        </div>
-        <div class="timeline" id="experience-timeline"></div>
-      </div>
-    </section>
-
-    <!-- ─── PROJECTS ─── -->
-    <section id="projects" class="page-section page-section--alt">
-      <div class="section-inner">
-        <div class="section-header">
-          <p class="section-eyebrow">What I've Built</p>
-          <h2 class="section-title">Projects</h2>
-        </div>
-        <div class="projects-list" id="projects-list"></div>
-      </div>
-    </section>
-
-    <!-- ─── EDUCATION ─── -->
-    <section id="education" class="page-section">
-      <div class="section-inner">
-        <div class="section-header">
-          <p class="section-eyebrow">Academic Journey</p>
-          <h2 class="section-title">Education</h2>
-        </div>
-        <div class="timeline" id="education-timeline"></div>
-        <div class="awards-grid" id="awards-grid"></div>
-      </div>
-    </section>
-
-    <!-- ─── GALLERY ─── -->
-    <!-- <section id="gallery" class="page-section page-section--alt">
-      <div class="section-inner">
-        <div class="section-header">
-          <p class="section-eyebrow">Life Beyond the Screen</p>
-          <h2 class="section-title">Active Life</h2>
-          <p class="section-subtitle">
-            I was too lazy to spend time selecting photographs from my gallery, so keeping placeholders for now.
-            If in the future somehow I stop being lazy, I might put something here.
-          </p>
-        </div>
-        <div class="gallery-lanes" id="gallery-lanes"></div>
-        <div class="lightbox" id="lightbox">
-          <button class="lightbox-close" id="lightbox-close">&times;</button>
-          <div class="lightbox-content">
-            <div class="lightbox-image" id="lightbox-image"></div>
-            <p class="lightbox-caption" id="lightbox-caption"></p>
-          </div>
-        </div>
-      </div>
-    </section> -->
-
-    <!-- ─── NOTEBOOK ─── -->
-    <!-- <section id="notebook" class="page-section">
-      <div class="section-inner">
-        <div class="section-header">
-          <p class="section-eyebrow">Casual Thoughts</p>
-          <h2 class="section-title">The Notebook</h2>
-          <p class="section-subtitle">Bad takes, unsolicited opinions, and the occasional insight.</p>
-        </div>
-        <div class="journal-list" id="journal-list"></div>
-      </div>
-    </section> -->
-
-    <!-- ─── CONTACT ─── -->
-    <section id="contact" class="page-section page-section--dark contact-section">
-      <div class="section-inner">
-        <div class="contact-header">
-          <p class="section-eyebrow">Get in Touch</p>
-          <h2 class="contact-title">Let's start a conversation.</h2>
-          <p class="contact-sub">
-            Whether it's a job opportunity, a collaboration, I'm happy to hear from you.
-          </p>
-        </div>
-
-        <div class="contact-list">
-          <a href="mailto:omerfaunal@outlook.com" class="contact-row">
-            <span class="contact-row__label">Email</span>
-            <span class="contact-row__val">omerfaunal@outlook.com</span>
-            <span class="contact-row__icon">→</span>
-          </a>
-          <a href="https://linkedin.com/in/omerfaunal" target="_blank" rel="noopener" class="contact-row">
-            <span class="contact-row__label">LinkedIn</span>
-            <span class="contact-row__val">omerfaunal</span>
-            <span class="contact-row__icon">↗</span>
-          </a>
-          <a href="https://github.com/omerfaunal" target="_blank" rel="noopener" class="contact-row">
-            <span class="contact-row__label">GitHub</span>
-            <span class="contact-row__val">omerfaunal</span>
-            <span class="contact-row__icon">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── FOOTER ─── -->
-    <!-- ─── FOOTER ─── -->
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-top">
-          <a href="#hero" class="footer-logo">ö.</a>
-          <nav class="footer-nav">
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <!-- <a href="#notebook">Notebook</a> -->
-            <a href="#contact">Contact</a>
+          <nav class="links" aria-label="Contact">
+            <a href="mailto:omerfaunal@outlook.com">Email</a>
+            <a href="https://github.com/omerfaunal" rel="me">GitHub</a>
+            <a href="https://linkedin.com/in/omerfaunal" rel="me">LinkedIn</a>
           </nav>
         </div>
-        <div class="footer-bottom">
-          <p>&copy; 2026 Omer Faruk Unal</p>
-          <p class="footer-tagline">Built with curiosity &amp; too much tea.</p>
-        </div>
-      </div>
-    </footer>
+      </header>
 
-    <script type="module" src="/src/main.js"></script>
+      <section id="experience" aria-labelledby="experience-h">
+        <h2 id="experience-h">Experience</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Software Engineer, WorkmateLabs</h3>
+            <span class="meta">2024 – 2025 · New York (remote)</span>
+          </div>
+          <p>
+            Founding engineer at a startup backed by Kleiner Perkins, the OpenAI
+            Startup Fund and Greylock. Took the product from prototype to
+            production launch.
+          </p>
+          <ul>
+            <li>Designed and deployed LLM-based services with production APIs, monitoring, logging and CI/CD.</li>
+            <li>Built the backend on Google Cloud with Python, TypeScript, Next.js, LangChain and Braintrust.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Software Engineer, <a href="https://www.inventanalytics.com">Invent Analytics</a></h3>
+            <span class="meta">2022 – 2024 · Istanbul</span>
+          </div>
+          <p>
+            Built data pipelines for ML workflows on large-scale retail
+            time-series data, and worked with data scientists to turn business
+            requirements into statistical models.
+          </p>
+          <ul>
+            <li>Engineered features for seasonality, promotions and outliers, reaching ~98% forecast accuracy.</li>
+            <li>Shipped models behind REST APIs with Docker, PostgreSQL, Node.js and AWS.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Teaching Assistant, <a href="https://www.cam.ac.uk">University of Cambridge</a></h3>
+            <span class="meta">Current · Cambridge</span>
+          </div>
+          <p>
+            Teaching, marking and running help sessions for courses including
+            computational physics, statistical physics and statistics.
+          </p>
+        </article>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-h">
+        <h2 id="projects-h">Projects</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3><a href="https://buffquant.com">BuffQuant</a></h3>
+            <span class="meta">Python, TypeScript, LLMs</span>
+          </div>
+          <p>
+            A fintech platform that analyses YouTube finance channels. It
+            started because I was spending more time judging the analysts than
+            they spent analysing companies. Three months and a lot of YouTube
+            API rate limits later, it became a product.
+          </p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>High-performance computing</h3>
+            <span class="meta">C++, CUDA, MPI</span>
+          </div>
+          <ul>
+            <li>GPU-accelerated Euler equation solvers in CUDA, benchmarking compute against memory-transfer overhead.</li>
+            <li>Distributed algorithms with MPI, with strong and weak scaling analysis on multi-core clusters.</li>
+            <li>Low-latency SLIC solver tuned with compiler intrinsics and a restructured memory layout.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3><a href="https://github.com/omerfaunal/Particle-Based-Simulations">Particle-based simulations</a></h3>
+            <span class="meta">C++, OpenGL</span>
+          </div>
+          <p>Real-time interactive simulations of fluids, gravity and emergent behaviour.</p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3><a href="https://github.com/ozankaymak/bitcoin-consensus-proof">Bitcoin consensus proof</a></h3>
+            <span class="meta">Distributed systems</span>
+          </div>
+          <p>An implementation and formal verification of Bitcoin's consensus algorithm.</p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3><a href="https://github.com/omerfaunal/BuRegistApp">BuRegist</a></h3>
+            <span class="meta">Flutter, Firebase</span>
+          </div>
+          <p>A university course registration app handling prerequisites, quotas and schedule conflicts.</p>
+        </article>
+      </section>
+
+      <section id="education" aria-labelledby="education-h">
+        <h2 id="education-h">Education</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>MPhil in Scientific Computing, University of Cambridge</h3>
+            <span class="meta">2025 – 2026</span>
+          </div>
+          <p>Cambridge Trust Scholar (fully funded). Numerical methods, HPC, simulation and C++.</p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>BSc Computer Engineering and BSc Physics, Boğaziçi University</h3>
+            <span class="meta">2019 – 2024</span>
+          </div>
+          <p>Double major. GPA 3.83/4.0 in Computer Engineering, 3.67/4.0 in Physics.</p>
+        </article>
+      </section>
+
+      <section id="awards" aria-labelledby="awards-h">
+        <h2 id="awards-h">Awards</h2>
+        <ul class="plain">
+          <li>Cambridge Trust Scholarship <span class="meta">2025</span></li>
+          <li>16th of 2.5 million in YKS, the Turkish university entrance exam <span class="meta">2019</span></li>
+          <li>5th of 56 teams, Turkish Programming Contest <span class="meta">2019</span></li>
+          <li>Silver medal, National Mathematics Olympiad <span class="meta">2017, 2018</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Omer Faruk Unal · <a href="mailto:omerfaunal@outlook.com">omerfaunal@outlook.com</a></p>
+    </footer>
   </body>
 </html>
