@@ -41,13 +41,37 @@
 
         <section class="block--far">
           <h2 class="title--big">Thousands of threads, mostly waiting</h2>
-          <p class="para">Plasma is heavy. Every point in space carries nine equations, all tangled together, and one thread needed 230 registers just to keep track of them. A processor on the GPU has a fixed number of registers, so only one group of threads fit. Whenever that group waited for a result, everything waited.</p>
+          <p class="para">Plasma is heavy. Every point in space carries nine equations, all tangled together.</p>
+          <div class="nine">
+            <p class="formula"><math displaystyle="true"><mi>𝐅</mi><mo>=</mo><mrow><mo stretchy="true">(</mo><mtable>
+                <mtr class="c1"><mtd><mi>ρ</mi><mi>u</mi></mtd></mtr>
+                <mtr class="c1"><mtd><mi>ρ</mi><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msub><mi>p</mi><mi>T</mi></msub><mo>−</mo><msubsup><mi>B</mi><mi>x</mi><mn>2</mn></msubsup></mtd></mtr>
+                <mtr class="c1"><mtd><mi>ρ</mi><mi>u</mi><mi>v</mi><mo>−</mo><msub><mi>B</mi><mi>x</mi></msub><msub><mi>B</mi><mi>y</mi></msub></mtd></mtr>
+                <mtr class="c1"><mtd><mi>ρ</mi><mi>u</mi><mi>w</mi><mo>−</mo><msub><mi>B</mi><mi>x</mi></msub><msub><mi>B</mi><mi>z</mi></msub></mtd></mtr>
+                <mtr class="c3"><mtd><mi>ψ</mi></mtd></mtr>
+                <mtr class="c3"><mtd><mi>u</mi><msub><mi>B</mi><mi>y</mi></msub><mo>−</mo><mi>v</mi><msub><mi>B</mi><mi>x</mi></msub></mtd></mtr>
+                <mtr class="c3"><mtd><mi>u</mi><msub><mi>B</mi><mi>z</mi></msub><mo>−</mo><mi>w</mi><msub><mi>B</mi><mi>x</mi></msub></mtd></mtr>
+                <mtr class="c2"><mtd><mi>u</mi><mo stretchy="false">(</mo><mi>E</mi><mo>+</mo><msub><mi>p</mi><mi>T</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>B</mi><mi>x</mi></msub><mo stretchy="false">(</mo><mi>𝐯</mi><mo>·</mo><mi>𝐁</mi><mo stretchy="false">)</mo></mtd></mtr>
+                <mtr class="c4"><mtd><msubsup><mi>c</mi><mi>h</mi><mn>2</mn></msubsup><msub><mi>B</mi><mi>x</mi></msub></mtd></mtr>
+              </mtable><mo stretchy="true">)</mo></mrow></math></p>
+            <div>
+              <p class="label">What crosses one wall, in one direction</p>
+              <ul class="nine__key">
+                <li class="c1"><b>Matter</b> and how it moves</li>
+                <li class="c3"><b>The magnetic field</b> it drags along</li>
+                <li class="c2"><b>Energy</b> tying the two together</li>
+                <li class="c4"><b>A cleaner</b> that sweeps numerical errors out of the field</li>
+              </ul>
+            </div>
+          </div>
+          <p class="para">One thread needed 230 registers just to keep track of them. A processor on the GPU has a fixed number of registers, so only one group of threads fit. Whenever that group waited for a result, everything waited.</p>
           <!-- 65,536 registers in all; a group of 256 threads takes 256 times what one thread needs -->
           <figure class="registers">
             <div class="registers__bar">
               <div class="registers__group" style="--share: 89.84%"><b>256 threads</b>230 registers each</div>
             </div>
-            <figcaption>All the registers of one GPU processor, before. The striped part is too small for a second group.</figcaption>
+            <p class="formula registers__sum"><math displaystyle="true"><mrow><mo stretchy="true">⌊</mo><mfrac><mrow><mn>65,536</mn></mrow><mrow><mn>256</mn><mo>×</mo><mn>230</mn></mrow></mfrac><mo stretchy="true">⌋</mo></mrow><mo>=</mo><mrow class="c1"><mn>1</mn></mrow></math> group fits</p>
+            <figcaption>All 65,536 registers of one GPU processor, before. The striped part is too small for a second group.</figcaption>
           </figure>
           <p class="para">There is an easy way out: tell the compiler to use fewer registers. It does, and quietly moves the rest to memory that is far slower. Push it further and the whole solver gets slower than when you started. So I left the compiler alone and changed the maths.</p>
         </section>
@@ -73,10 +97,10 @@
             </div>
             <div>
               <p class="label">The textbook</p>
-              <p class="formula" role="img" aria-label="F equals S R F L minus S L F R plus S L S R delta U, all divided by S R minus S L"><i>F</i> = <span class="formula__fraction"><span><i>S</i><sub>R</sub><i>F</i><sub>L</sub> − <i>S</i><sub>L</sub><i>F</i><sub>R</sub> + <i>S</i><sub>L</sub><i>S</i><sub>R</sub>Δ<i>U</i></span><span><i>S</i><sub>R</sub> − <i>S</i><sub>L</sub></span></span></p>
+              <p class="formula"><math displaystyle="true"><mi>F</mi><mo>=</mo><mfrac><mrow><msub><mi>S</mi><mi mathvariant="normal">R</mi></msub><msub><mi>F</mi><mi mathvariant="normal">L</mi></msub><mo>−</mo><msub><mi>S</mi><mi mathvariant="normal">L</mi></msub><msub><mi>F</mi><mi mathvariant="normal">R</mi></msub><mo>+</mo><msub><mi>S</mi><mi mathvariant="normal">L</mi></msub><msub><mi>S</mi><mi mathvariant="normal">R</mi></msub><mi mathvariant="normal">Δ</mi><mi>U</mi></mrow><mrow><msub><mi>S</mi><mi mathvariant="normal">R</mi></msub><mo>−</mo><msub><mi>S</mi><mi mathvariant="normal">L</mi></msub></mrow></mfrac></math></p>
               <p class="label">For the GPU: one instruction per colour</p>
-              <p class="formula" role="img" aria-label="F equals a times F L plus, in brackets, b times F R plus, in brackets, c times delta U"><i>F</i> = <span class="c1"><i>a</i>·<i>F</i><sub>L</sub> + (</span><span class="c2"><i>b</i>·<i>F</i><sub>R</sub> + (</span><span class="c3"><i>c</i>·Δ<i>U</i></span><span class="c2">)</span><span class="c1">)</span></p>
-              <small><i>a</i>, <i>b</i> and <i>c</i> come from the wave speeds, worked out once and shared by all nine equations.</small>
+              <p class="formula"><math displaystyle="true"><mi>F</mi><mo>=</mo><mrow class="c1"><mi>a</mi><mo>·</mo><msub><mi>F</mi><mi mathvariant="normal">L</mi></msub><mo>+</mo><mo stretchy="false">(</mo></mrow><mrow class="c2"><mi>b</mi><mo>·</mo><msub><mi>F</mi><mi mathvariant="normal">R</mi></msub><mo>+</mo><mo stretchy="false">(</mo></mrow><mrow class="c3"><mi>c</mi><mo>·</mo><mi mathvariant="normal">Δ</mi><mi>U</mi></mrow><mrow class="c2"><mo stretchy="false">)</mo></mrow><mrow class="c1"><mo stretchy="false">)</mo></mrow></math></p>
+              <small><math><mi>a</mi></math>, <math><mi>b</mi></math> and <math><mi>c</mi></math> come from the wave speeds, worked out once and shared by all nine equations.</small>
             </div>
           </section>
 
@@ -109,6 +133,7 @@
               <div class="registers__group" style="--share: 47.66%"><b>256 threads</b>122 registers each</div>
               <div class="registers__group" style="--share: 47.66%"><b>256 threads</b>122 registers each</div>
             </div>
+            <p class="formula registers__sum"><math displaystyle="true"><mrow><mo stretchy="true">⌊</mo><mfrac><mrow><mn>65,536</mn></mrow><mrow><mn>256</mn><mo>×</mo><mn>122</mn></mrow></mfrac><mo stretchy="true">⌋</mo></mrow><mo>=</mo><mrow class="c1"><mn>2</mn></mrow></math> groups fit</p>
             <figcaption>The same processor, after. Two groups fit, nothing spills into slow memory, and while one waits the other computes.</figcaption>
           </figure>
         </section>
@@ -129,7 +154,10 @@
           <div class="results">
             <figure>
               <img src="/assets/gpu/orszag-tang.webp" alt="Density in the Orszag–Tang vortex, crossed by sharp shocks" width="900" height="900" loading="lazy" />
-              <figcaption><b>Orszag–Tang vortex</b>Smooth plasma breaking into shocks.</figcaption>
+              <figcaption><b>Orszag–Tang vortex</b>Smooth plasma breaking into shocks. These few waves set it off:
+                <span class="formula"><math displaystyle="true"><mi>𝐯</mi><mo>=</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0.1em">−</mo><mi>sin</mi><mspace width="0.17em"></mspace><mi>y</mi><mo>,</mo><mspace width="0.3em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mi>x</mi><mo stretchy="false">)</mo></math></span>
+                <span class="formula"><math displaystyle="true"><mi>𝐁</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mrow><mn>4</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0.1em">−</mo><mi>sin</mi><mspace width="0.17em"></mspace><mi>y</mi><mo>,</mo><mspace width="0.3em"></mspace><mi>sin</mi><mspace width="0.17em"></mspace><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo></math></span>
+              </figcaption>
             </figure>
             <figure>
               <img src="/assets/gpu/rotor.webp" alt="Pressure around a spinning magnetised disc" width="900" height="900" loading="lazy" />

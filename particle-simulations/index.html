@@ -48,6 +48,30 @@
           </div>
         </section>
 
+        <div class="moves">
+          <section class="move">
+            <div>
+              <h2>One step, pure chance</h2>
+              <p>Every molecule takes a tiny step in a random direction, then another. The whole simulation is this one line, repeated for each of them.</p>
+            </div>
+            <div>
+              <p class="formula"><math displaystyle="true"><mi>𝐱</mi><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>𝐱</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mrow class="hot"><msqrt><mrow><mn>2</mn><mi>D</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msqrt><mspace width="0.2em"></mspace><mi>𝛏</mi></mrow></math></p>
+              <small><math displaystyle="true"><mi>D</mi></math> is how fast they spread. <math displaystyle="true"><mi>𝛏</mi></math> is the dice roll: a random number for each direction.</small>
+            </div>
+          </section>
+
+          <section class="move">
+            <div>
+              <h2>Will it ever arrive?</h2>
+              <p>Theory gives the odds that a molecule has been caught by a certain time. Release it one receiver radius away and it is a coin toss: half never arrive, however long you wait.</p>
+            </div>
+            <div>
+              <p class="formula"><math displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mi>r</mi><mo>+</mo><mi>d</mi></mrow></mfrac><mspace width="0.25em"></mspace><mi>erfc</mi><mrow><mo stretchy="true">(</mo><mfrac><mrow><mi>d</mi></mrow><mrow><msqrt><mrow><mn>4</mn><mi>D</mi><mi>t</mi></mrow></msqrt></mrow></mfrac><mo stretchy="true">)</mo></mrow></math></p>
+              <small><math displaystyle="true"><mi>r</mi></math> is the radius of the receiver, <math displaystyle="true"><mi>d</mi></math> the distance to it.</small>
+            </div>
+          </section>
+        </div>
+
         <section class="block--far">
           <h2 class="title">Watch it say HELLO</h2>
           <p class="para">Five letters make forty bits. A 1 is a burst of 800 molecules, each on its own random walk. A 0 is silence.</p>
@@ -67,6 +91,22 @@
             </section>
           </div>
         </section>
+
+        <div class="moves">
+          <section class="move">
+            <div>
+              <h2>Why taking turns works</h2>
+              <p>Every bit leaves a few molecules behind for the ones after it. With one kind, they all count. With two, the receiver ignores every other batch, starting with the freshest.</p>
+            </div>
+            <div>
+              <p class="label">One kind</p>
+              <p class="formula"><math displaystyle="true"><mtext>noise</mtext><mo>=</mo><mrow class="hot"><msub><mi>q</mi><mn>1</mn></msub></mrow><mo>+</mo><mrow class="hot"><msub><mi>q</mi><mn>2</mn></msub></mrow><mo>+</mo><mrow class="hot"><msub><mi>q</mi><mn>3</mn></msub></mrow><mo>+</mo><mrow class="hot"><msub><mi>q</mi><mn>4</mn></msub></mrow><mo>+</mo><mi>⋯</mi></math></p>
+              <p class="label">Two kinds, taking turns</p>
+              <p class="formula"><math displaystyle="true"><mtext>noise</mtext><mo>=</mo><mrow class="gone"><msub><mi>q</mi><mn>1</mn></msub></mrow><mo>+</mo><mrow class="hot"><msub><mi>q</mi><mn>2</mn></msub></mrow><mo>+</mo><mrow class="gone"><msub><mi>q</mi><mn>3</mn></msub></mrow><mo>+</mo><mrow class="hot"><msub><mi>q</mi><mn>4</mn></msub></mrow><mo>+</mo><mi>⋯</mi></math></p>
+              <small><math displaystyle="true"><msub><mi>q</mi><mn>1</mn></msub></math> is what still arrives from the last bit, <math displaystyle="true"><msub><mi>q</mi><mn>2</mn></msub></math> from the one before it, and so on.</small>
+            </div>
+          </section>
+        </div>
 
         <section class="split split--top">
           <div class="text">

@@ -12,7 +12,7 @@
 .theme-mac { --bg: #f0e1e9; --ink: #2c1c2b; --accent: #7a2140; }
 .theme-buffquant { --bg: #eaf1ff; --ink: #14264d; --accent: #1b3f9c; }
 .theme-yeartrace { --bg: #fff7d1; --ink: #1d2390; --accent: #1d2390; --focus: #e0457b; }
-.theme-particles { --bg: #0c2f2e; --ink: #f4efe0; --accent: #ff9f7f; --line: #5f9c93; --focus: #ff9d00; }
+.theme-particles { --bg: #0c2f2e; --ink: #f4efe0; --accent: #ff9f7f; --soft: #b9d2cc; --line: #5f9c93; --focus: #ff9d00; }
 .theme-gpu {
   --bg: #0b0916; --ink: #f3eefb; --accent: #ffd9a0; --soft: #bdb2d8; --line: #3b3358; --focus: #ff9d00;
   --orange: #ffb36b; --pink: #e0609f; --violet: #8f73ea;
@@ -238,8 +238,8 @@ a:hover { opacity: 0.85; }
   border-top: 1px solid var(--line);
 }
 .move > * { min-width: 0; }
-.move h3 { font-size: 32px; letter-spacing: -0.025em; line-height: 1.12; color: var(--accent); }
-.move h3 + p { max-width: 46ch; margin-top: 10px; font-size: 20px; line-height: 1.55; }
+.move :is(h2, h3) { font-size: 32px; letter-spacing: -0.025em; line-height: 1.12; color: var(--accent); }
+.move :is(h2, h3) + p { max-width: 46ch; margin-top: 10px; font-size: 20px; line-height: 1.55; }
 .label { margin-bottom: 10px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--soft); }
 * + .label { margin-top: 28px; }
 
@@ -261,15 +261,22 @@ a:hover { opacity: 0.85; }
 .cells--shared i::before { left: -9px; }
 .cells--shared i:last-child::after { right: -9px; }
 
-.formula { font-size: clamp(19px, 2.05vw, 27px); line-height: 1.5; white-space: nowrap; }
-.formula i, .move small i { font-family: Georgia, serif; }
-.formula sub { font-size: 0.62em; line-height: 0; }
-.formula__fraction { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; }
-.formula__fraction > span { padding: 6px 8px 0; }
-.formula__fraction > span:first-child { padding: 0 8px 6px; border-bottom: 2px solid; }
-.formula .c1 { color: var(--orange); }
-.formula .c2 { color: #ff8fc4; }
-.formula .c3 { color: #b7a3ff; }
+/* Formulas are MathML, so they stay text: sharp at any size and readable aloud. */
+.formula { font-size: clamp(20px, 2.05vw, 27px); line-height: 1.5; white-space: nowrap; }
+.formula .c1, .nine .c1 { color: var(--orange); }
+.formula .c2, .nine .c2 { color: #ff8fc4; }
+.formula .c3, .nine .c3 { color: #b7a3ff; }
+.formula .c4, .nine .c4 { color: var(--soft); }
+.formula .hot { color: var(--accent); }
+.formula .gone { color: #6fa39b; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+.nine { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 72px; margin-top: 36px; }
+.nine + .para { margin-top: 40px; }
+.nine > div { flex: 1 1 300px; min-width: 0; }
+.nine mtd { padding: 0.16em 0.4em; }
+.nine__key { padding: 0; list-style: none; }
+.nine__key li { padding: 7px 0; font-size: 20px; line-height: 1.4; }
+.registers__sum { margin-top: 20px; }
+.results .formula { display: block; margin-top: 8px; font-size: 20px; }
 .move small { display: block; max-width: 44ch; margin-top: 14px; font-size: 18px; color: var(--soft); }
 
 /* How long each value holds a register: --from and --for in percent of the calculation. */
