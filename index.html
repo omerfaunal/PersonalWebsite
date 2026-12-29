@@ -44,9 +44,11 @@
     <div class="home">
       <div class="cv">
         <header>
-          <img class="cv__photo" src="/assets/photo.jpeg" alt="Ömer Faruk Ünal" width="467" height="394" />
-          <h1>Ömer Faruk Ünal</h1>
-          <p class="cv__role">Software engineer in high-performance computing and low-latency systems.</p>
+          <div class="cv__who">
+            <img class="cv__photo" src="/assets/photo.jpeg" alt="Ömer Faruk Ünal" width="467" height="394" />
+            <h1>Ömer Faruk Ünal</h1>
+          </div>
+          <p class="cv__role">Software engineer in high-performance computing and <span class="name">low-latency</span> systems.</p>
           <nav class="cv__contact" id="contact" aria-label="Contact">
             <a href="mailto:omerfaunal@outlook.com">Email</a>
             <a href="https://linkedin.com/in/omerfaunal" rel="me">LinkedIn</a>
@@ -150,42 +152,56 @@
       <main class="work" id="projects">
         <h2>Projects</h2>
 
-        <a class="project project--lead" href="/pocket-winter/">
-          <img class="wide" src="/assets/pocket-winter/istanbul-cat.webp" alt="A cat in a red Santa hat looking over a snowy little Istanbul with its tower, ferry and lit windows" width="2000" height="1140" srcset="/assets/pocket-winter/istanbul-cat-1000.webp 1000w, /assets/pocket-winter/istanbul-cat.webp 2000w" sizes="(min-width: 1100px) 60vw, 100vw" />
-          <h3>Pocket Winter</h3>
-          <p>Whole cities inside snow globes. Shake one and it snows. Step inside and wander the streets at night. Then build your own and send it to someone you love.</p>
-        </a>
-
-        <a class="project project--row" href="/pocket-winter-mac/">
-          <img src="/assets/pocket-winter-mac/cat.webp" alt="A cat in a red hat sitting on a snowy window, next to a snow globe of Istanbul" width="1200" height="630" loading="lazy" />
-          <div>
+        <div class="projects">
+          <a class="project project--lead" href="/pocket-winter/">
+            <img class="wide" src="/assets/pocket-winter/istanbul-cat.webp" alt="A cat in a red Santa hat looking over a snowy little Istanbul with its tower, ferry and lit windows" width="2000" height="1140" srcset="/assets/pocket-winter/istanbul-cat-1000.webp 1000w, /assets/pocket-winter/istanbul-cat.webp 2000w" sizes="(min-width: 1280px) 46vw, (min-width: 640px) 60vw, 100vw" />
+            <div>
+              <h3>Pocket Winter</h3>
+              <p>Whole cities inside snow globes. Shake one and it snows. Step inside and wander the streets at night. Then build your own and send it to someone you love.</p>
+            </div>
+          </a>
+          <a class="project" href="/pocket-winter-mac/">
+            <div class="project__pic"><img src="/assets/pocket-winter-mac/cat.webp" alt="A cat in a red hat sitting on a snowy window, next to a snow globe of Istanbul" width="1200" height="630" loading="lazy" /></div>
             <h3>Pocket Winter for Mac</h3>
             <p>A snow globe on your desktop, from your loved ones.</p>
-          </div>
-        </a>
-
-        <div class="projects">
-          <a class="project" href="/year-trace/">
-            <div class="project__mat"><img src="/assets/year-trace/cards-small.webp" alt="Year Trace cards" width="600" height="375" loading="lazy" /></div>
-            <h3>Year Trace</h3>
-            <p>Your whole year as a one-minute film, drawn in one line.</p>
           </a>
-          <a class="project" href="/buffquant/">
-            <img class="project__pic" src="/assets/buffquant/paypal.webp" alt="PayPal fell 31.6 percent while videos about it were mostly positive or neutral" width="1400" height="840" loading="lazy" />
-            <h3>BuffQuant</h3>
-            <p>Who actually beats the market? AI puts finance YouTube to the test.</p>
+          <a class="project" href="/year-trace/">
+            <div class="project__pic project__pic--mat"><img src="/assets/year-trace/cards-small.webp" alt="Year Trace cards" width="600" height="375" loading="lazy" /></div>
+            <h3>Year Trace</h3>
+            <p>Your year of travel, wrapped: a one-minute film, drawn in one line.</p>
           </a>
           <a class="project" href="/gpu-flow-solver/">
-            <img class="project__pic" src="/assets/gpu/plasma.webp" alt="Shock waves tearing through a swirl of magnetised plasma" width="1600" height="800" loading="lazy" />
+            <div class="project__pic"><img src="/assets/gpu/plasma.webp" alt="Shock waves tearing through a swirl of magnetised plasma" width="1600" height="800" loading="lazy" /></div>
             <h3>Accelerated GPU Flow Solver</h3>
             <p>The maths of plasma and shock waves, reworked until it fit a GPU. A physics solver in C++ and CUDA.</p>
             <p class="project__by">Supervised by <span class="name">Dr. Philip Blakely</span> and <span class="name">Prof. Hrvoje Jasak</span></p>
           </a>
+          <a class="project" href="/bitcoin-consensus-proof/">
+            <div class="project__pic"><img src="/assets/bitcoin/card.webp" alt="A glowing orange cube with the Bitcoin sign floating over a phone, in front of a wall of dark blocks" width="1200" height="600" loading="lazy" /></div>
+            <h3>Bitcoin Consensus Proof</h3>
+            <p>Check Bitcoin from a phone with one small proof, instead of its whole history.</p>
+            <p class="project__by">Supervised by <span class="name">Dr. Birkan Yılmaz</span></p>
+          </a>
+          <a class="project" href="/buffquant/">
+            <div class="project__pic project__pic--whole"><img src="/assets/buffquant/paypal.webp" alt="PayPal fell 31.6 percent while videos about it were mostly positive or neutral" width="1400" height="840" loading="lazy" /></div>
+            <h3>BuffQuant</h3>
+            <p>Who actually beats the market? AI puts finance YouTube to the test.</p>
+          </a>
+          <a class="project" href="/euler-solver/">
+            <div class="project__pic"><img src="/assets/euler/card.webp" alt="A light and a heavy gas curling into each other like breaking waves" width="1200" height="600" loading="lazy" /></div>
+            <h3>Euler Solver</h3>
+            <p>A library for the equations of fast-moving gas. Runs on a cluster with MPI and OpenMP, or on GPUs.</p>
+          </a>
           <a class="project" href="/particle-simulations/">
-            <img class="project__pic" src="/assets/particles/molecules.webp" alt="Two kinds of molecules drifting towards a round receiver" width="1600" height="960" loading="lazy" />
+            <div class="project__pic"><img src="/assets/particles/molecules.webp" alt="Two kinds of molecules drifting towards a round receiver" width="1600" height="960" loading="lazy" /></div>
             <h3>Particle Simulations</h3>
             <p>Molecular communication: sending messages with drifting molecules instead of radio waves.</p>
-            <p class="project__by">Supervised by Dr. Birkan Yılmaz</p>
+            <p class="project__by">Supervised by <span class="name">Dr. Birkan Yılmaz</span></p>
+          </a>
+          <a class="project" href="/turkey-visited/">
+            <div class="project__pic"><img src="/assets/turkey-visited/card.webp" alt="Map of Turkey with some provinces coloured in" width="1000" height="600" loading="lazy" /></div>
+            <h3>Turkey Visited</h3>
+            <p>Colour in everywhere you have been, right down to the district.</p>
           </a>
         </div>
       </main>

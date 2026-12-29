@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Euler Solver · Ömer Faruk Ünal</title>
+    <meta name="description" content="A library for the equations of fast-moving gas. It runs on one core, on a cluster with MPI and OpenMP, or on GPUs." />
+    <meta name="author" content="Ömer Faruk Ünal" />
+    <meta name="theme-color" content="#0e3344" />
+    <link rel="canonical" href="https://omerfarukunal.com/euler-solver/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://omerfarukunal.com/euler-solver/" />
+    <meta property="og:title" content="Euler Solver · Ömer Faruk Ünal" />
+    <meta property="og:description" content="A library for the equations of fast-moving gas. It runs on one core, on a cluster with MPI and OpenMP, or on GPUs." />
+    <meta property="og:image" content="https://omerfarukunal.com/assets/og/euler-solver.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles/site.css" />
+  </head>
+  <body class="theme-euler">
+    <div class="hero">
+      <div class="page">
+        <a class="back" href="/">Ömer Faruk Ünal</a>
+        <header class="page__head">
+          <div>
+            <h1>Euler Solver</h1>
+            <p>A library for the equations of fast-moving gas, from a single core to a cluster to a GPU.</p>
+          </div>
+        </header>
+      </div>
+      <img src="/assets/euler/waves.webp" alt="A light and a heavy gas sliding past each other and curling up like breaking waves" width="2400" height="900" />
+    </div>
+    <div class="page page--under">
+      <p class="note">Two gases sliding past each other curl up into waves. A calculation by the solver itself.</p>
+
+      <main>
+        <section class="block">
+          <h2 class="title--big">Four things that never vanish</h2>
+          <p class="para">Leonhard Euler wrote these equations down in 1757. Mass, momentum and energy cannot disappear. If a cell loses some, the cell next door has gained it.</p>
+          <p class="formula formula--lead"><math displaystyle="true"><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">∂</mo><mi>𝐔</mi></mrow><mrow><mo form="prefix" lspace="0" rspace="0">∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">∂</mo><mi>𝐅</mi></mrow><mrow><mo form="prefix" lspace="0" rspace="0">∂</mo><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">∂</mo><mi>𝐆</mi></mrow><mrow><mo form="prefix" lspace="0" rspace="0">∂</mo><mi>y</mi></mrow></mfrac><mo>=</mo><mn>0</mn></math></p>
+          <div class="vectors">
+            <p class="formula"><math displaystyle="true"><mi>𝐔</mi><mo>=</mo><mrow><mo stretchy="true">(</mo><mtable><mtr class="c1"><mtd><mi>ρ</mi></mtd></mtr><mtr class="c2"><mtd><mi>ρ</mi><mi>u</mi></mtd></mtr><mtr class="c3"><mtd><mi>ρ</mi><mi>v</mi></mtd></mtr><mtr class="c4"><mtd><mi>E</mi></mtd></mtr></mtable><mo stretchy="true">)</mo></mrow></math></p>
+            <p class="formula"><math displaystyle="true"><mi>𝐅</mi><mo>=</mo><mrow><mo stretchy="true">(</mo><mtable><mtr class="c1"><mtd><mi>ρ</mi><mi>u</mi></mtd></mtr><mtr class="c2"><mtd><mi>ρ</mi><msup><mi>u</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>p</mi></mtd></mtr><mtr class="c3"><mtd><mi>ρ</mi><mi>u</mi><mi>v</mi></mtd></mtr><mtr class="c4"><mtd><mo stretchy="false">(</mo><mi>E</mi><mo>+</mo><mi>p</mi><mo stretchy="false">)</mo><mi>u</mi></mtd></mtr></mtable><mo stretchy="true">)</mo></mrow></math></p>
+            <p class="formula"><math displaystyle="true"><mi>𝐆</mi><mo>=</mo><mrow><mo stretchy="true">(</mo><mtable><mtr class="c1"><mtd><mi>ρ</mi><mi>v</mi></mtd></mtr><mtr class="c2"><mtd><mi>ρ</mi><mi>u</mi><mi>v</mi></mtd></mtr><mtr class="c3"><mtd><mi>ρ</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>p</mi></mtd></mtr><mtr class="c4"><mtd><mo stretchy="false">(</mo><mi>E</mi><mo>+</mo><mi>p</mi><mo stretchy="false">)</mo><mi>v</mi></mtd></mtr></mtable><mo stretchy="true">)</mo></mrow></math></p>
+          </div>
+          <ul class="vectors__key">
+            <li class="c1"><b>Mass</b></li>
+            <li class="c2"><b>Momentum sideways</b></li>
+            <li class="c3"><b>Momentum upwards</b></li>
+            <li class="c4"><b>Energy</b></li>
+          </ul>
+          <p class="para"><b>U</b> is what a cell holds, <b>F</b> and <b>G</b> are what flows out sideways and upwards. Pressure is what ties the four together, and it follows from the rest:</p>
+          <p class="formula formula--lead"><math displaystyle="true"><mi>p</mi><mo>=</mo><mo stretchy="false">(</mo><mi>γ</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mrow><mo stretchy="true">(</mo><mi>E</mi><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ρ</mi><mo stretchy="false">(</mo><msup><mi>u</mi><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo stretchy="false">)</mo><mo stretchy="true">)</mo></mrow></math></p>
+        </section>
+
+        <div class="moves">
+          <section class="move">
+            <div>
+              <h2>Three waves at every wall</h2>
+              <p>Where two cells meet, their gases collide and send off three waves: one to each side, and one in the middle where the gases touch. The solver works out how fast they run, and from that, what gets through the wall.</p>
+            </div>
+            <div>
+              <p class="label">Speed of the middle wave (HLLC)</p>
+              <p class="formula"><math displaystyle="true"><mrow class="hot"><msub><mi>S</mi><mo>∗</mo></msub></mrow><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi mathvariant="normal">R</mi></msub><mo>−</mo><msub><mi>p</mi><mi mathvariant="normal">L</mi></msub><mo>+</mo><msub><mi>φ</mi><mi mathvariant="normal">L</mi></msub><msub><mi>u</mi><mi mathvariant="normal">L</mi></msub><mo>−</mo><msub><mi>φ</mi><mi mathvariant="normal">R</mi></msub><msub><mi>u</mi><mi mathvariant="normal">R</mi></msub></mrow><mrow><msub><mi>φ</mi><mi mathvariant="normal">L</mi></msub><mo>−</mo><msub><mi>φ</mi><mi mathvariant="normal">R</mi></msub></mrow></mfrac></math></p>
+              <small>with <math><mi>φ</mi><mo>=</mo><mi>ρ</mi><mo stretchy="false">(</mo><mi>S</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo></math> on each side. This wave is what keeps the border between two gases sharp.</small>
+            </div>
+          </section>
+
+          <section class="move">
+            <div>
+              <h2>One direction at a time</h2>
+              <p>Half a step sideways, a full step up, half a step sideways again. The symmetry cancels most of the error that splitting would leave behind, and each sweep becomes a pile of independent lines, which is just what parallel machines like.</p>
+            </div>
+            <div>
+              <p class="label">One step in time</p>
+              <p class="formula"><math displaystyle="true"><msup><mi>𝐔</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>=</mo><mrow class="c2"><mi>X</mi><mrow><mo stretchy="true">(</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true">)</mo></mrow></mrow><mrow class="c3"><mi>Y</mi><mrow><mo stretchy="true">(</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="true">)</mo></mrow></mrow><mrow class="c2"><mi>X</mi><mrow><mo stretchy="true">(</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true">)</mo></mrow></mrow><msup><mi>𝐔</mi><mrow><mi>n</mi></mrow></msup></math></p>
+            </div>
+          </section>
+
+          <section class="move">
+            <div>
+              <h2>The fastest wave sets the pace</h2>
+              <p>No wave may cross more than one cell in a step, so the fastest one anywhere decides how far time can jump. It is the only moment in a step when every processor has to hear from all the others.</p>
+            </div>
+            <div>
+              <p class="label">How far time may jump</p>
+              <p class="formula"><math displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mi>C</mi><mspace width="0.2em"></mspace><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mrow class="hot"><mi mathvariant="normal">max</mi><mo stretchy="false">(</mo><mo stretchy="false" form="prefix">|</mo><mi>u</mi><mo stretchy="false" form="postfix">|</mo><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mrow class="hot"><mi mathvariant="normal">max</mi><mo stretchy="false">(</mo><mo stretchy="false" form="prefix">|</mo><mi>v</mi><mo stretchy="false" form="postfix">|</mo><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup></math></p>
+              <small>The highlighted parts are searched for over the whole grid. <math><mi>c</mi></math> is the speed of sound.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="block--far">
+          <h2 class="title--big">Same physics, any machine</h2>
+          <p class="para">The physics is written once. All that changes is who computes which cells. Here are the same waves, split three ways.</p>
+          <div class="machines">
+            <figure>
+              <img src="/assets/euler/split-openmp.webp" alt="The gas cut into horizontal strips" width="900" height="450" loading="lazy" />
+              <figcaption><b>OpenMP</b>The cores of one computer share the grid, each taking a strip of lines.</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/euler/split-mpi.webp" alt="The gas cut into eight blocks, pulled apart, with a thin border around each" width="900" height="450" loading="lazy" />
+              <figcaption><b>MPI</b>On a cluster every process owns a block. Before each sweep, neighbours swap the two rows of cells along their shared edge.</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/euler/split-gpu.webp" alt="The gas cut into many small tiles" width="900" height="450" loading="lazy" />
+              <figcaption><b>GPU</b>One thread for every cell, working in small tiles. With several GPUs, each takes a block, as on the cluster.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="block--far">
+          <h2 class="title">What’s in the library</h2>
+          <dl class="specs">
+            <div><dt>Flux solvers</dt><dd>SLIC, HLL and HLLC</dd></div>
+            <div><dt>Slope limiters</dt><dd>Minbee, van Leer, van Albada and Superbee</dd></div>
+            <div><dt>Accuracy</dt><dd>Second order in space and time, and still stable at shocks</dd></div>
+            <div><dt>Runs on</dt><dd>One core, OpenMP, MPI, one GPU, or several GPUs with MPI</dd></div>
+            <div><dt>Splitting the grid</dt><dd>Finds the layout of blocks that leaves the least to exchange</dd></div>
+            <div><dt>Built-in tests</dt><dd>Toro’s five shock tubes in both directions, an explosion, two four-corner problems and the helium bubble</dd></div>
+          </dl>
+        </section>
+
+        <section class="block--far">
+          <h2 class="title">Tests that look like paintings</h2>
+          <div class="results">
+            <figure>
+              <img src="/assets/euler/riemann-12.webp" alt="Two shocks bending around a small mushroom of rolled-up gas" width="900" height="900" loading="lazy" />
+              <figcaption><b>Four corners, with shocks</b>Four gases meet at one point. Two shocks race off and leave a mushroom behind.</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/euler/riemann-7.webp" alt="Gas thinning out smoothly between four corners, with two small curls" width="900" height="900" loading="lazy" />
+              <figcaption><b>Four corners, spreading out</b>The same idea with gentler gases, which slide past each other and curl.</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/euler/explosion.webp" alt="A perfectly round blast wave" width="900" height="900" loading="lazy" />
+              <figcaption><b>Explosion</b>A round blast on a square grid. If the solver favoured a direction, the circle would show it.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="block--far">
+          <a class="next text" href="/gpu-flow-solver/">
+            <h2>Next: add a magnetic field</h2>
+            <p>The same framework also solves magnetised plasma. That is where the GPU work gets interesting.</p>
+          </a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

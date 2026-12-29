@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bitcoin Consensus Proof · Ömer Faruk Ünal</title>
+    <meta name="description" content="Checking Bitcoin from a phone with a zero-knowledge proof, without its whole history and without trusting anyone." />
+    <meta name="author" content="Ömer Faruk Ünal" />
+    <meta name="theme-color" content="#0e0d0c" />
+    <link rel="canonical" href="https://omerfarukunal.com/bitcoin-consensus-proof/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://omerfarukunal.com/bitcoin-consensus-proof/" />
+    <meta property="og:title" content="Bitcoin Consensus Proof · Ömer Faruk Ünal" />
+    <meta property="og:description" content="Checking Bitcoin from a phone with a zero-knowledge proof, without its whole history and without trusting anyone." />
+    <meta property="og:image" content="https://omerfarukunal.com/assets/og/bitcoin-consensus-proof.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles/site.css" />
+  </head>
+  <body class="theme-bitcoin">
+    <div class="page">
+      <a class="back" href="/">Ömer Faruk Ünal</a>
+      <header class="page__head">
+        <div>
+          <h1>Bitcoin Consensus Proof</h1>
+          <p>Check Bitcoin from a phone, without its whole history and without trusting anyone.</p>
+        </div>
+        <a class="button" href="https://github.com/omerfaunal/bitcoin-consensus-proof-app">App on GitHub</a>
+      </header>
+    </div>
+    <img class="stage" src="/assets/bitcoin/proof.webp" alt="A glowing orange cube with the Bitcoin sign floating over a phone, in front of a wall of dark blocks" width="2400" height="1200" />
+    <div class="page page--under">
+      <main>
+        <section class="split split--top">
+          <div class="text">
+            <h2>Replay it all, or trust someone</h2>
+            <p>To be sure a Bitcoin payment is real, you replay every transaction since 2009. That takes hundreds of gigabytes, so most people simply trust somebody who did it.</p>
+          </div>
+          <div class="text">
+            <h2>Or ask for a proof</h2>
+            <p>We let one powerful computer do the replay and hand over a zero-knowledge proof that it followed every rule. Checking the proof is quick, and a cheat cannot produce one that passes.</p>
+          </div>
+        </section>
+
+        <section class="split block--far">
+          <div class="text big">
+            <h2>Fifty squares, and you keep one</h2>
+            <p>Each square is about 13 GB of Bitcoin’s history. The orange one is all you need to keep: who owns what right now.</p>
+          </div>
+          <div class="chain" role="img" aria-label="Fifty squares, one of them orange"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="chain__keep">π</i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </section>
+
+        <section class="split block--far">
+          <div class="text big">
+            <h2>A proof that swallows the last one</h2>
+            <p>Each new proof covers the newest block and also the proof before it. So however long the chain gets, there is always just one proof to check.</p>
+            <p class="formula"><math displaystyle="true"><mrow class="hot"><msub><mi>π</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mo>=</mo><mi mathvariant="normal">Prove</mi><mrow><mo stretchy="true">(</mo><mi mathvariant="normal">Verify</mi><mo stretchy="false">(</mo><msub><mi>π</mi><mrow><mi>k</mi></mrow></msub><mo stretchy="false">)</mo><mo>,</mo><mspace width="0.3em"></mspace><msub><mi mathvariant="normal">block</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true">)</mo></mrow></math></p>
+          </div>
+          <div class="nest" aria-hidden="true"><div><div><div><span>π<sub>0</sub></span></div><span>π<sub>1</sub></span></div><span>π<sub>2</sub></span></div><span>π<sub>3</sub></span></div>
+        </section>
+
+        <section class="block--far">
+          <h2 class="title">What happens when the phone asks</h2>
+          <ol class="asks">
+            <li>The phone asks the prover for the current state, and shows the last proof it holds.</li>
+            <li>The prover fetches the new blocks and runs Bitcoin’s own rules on them inside a zkVM, a computer that proves what it computes.</li>
+            <li>It sends back what changed, with a new proof on top of the old one.</li>
+            <li>The phone checks the proof itself. Nobody has to be believed.</li>
+          </ol>
+        </section>
+
+        <section class="block--far">
+          <h2 class="title">The app</h2>
+          <p class="para">A light wallet that connects to a prover, checks the proof, and only then goes online. I led this part of the project.</p>
+          <div class="phones">
+            <figure><img src="/assets/bitcoin/connecting.webp" alt="Node Connection screen, looking for a prover" width="640" height="1236" loading="lazy" /><figcaption>Find a prover</figcaption></figure>
+            <figure><img src="/assets/bitcoin/connected.webp" alt="Node Connection screen once connected" width="640" height="1236" loading="lazy" /><figcaption>The proof holds, so connect</figcaption></figure>
+            <figure><img src="/assets/bitcoin/wallet.webp" alt="Wallet screen online, showing a made-up balance of 3.14159265 BTC" width="640" height="1236" loading="lazy" /><figcaption>Online, with a pi-sized demo balance</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="credit" aria-label="Where and with whom">
+          <p>Boğaziçi University, 2025, with <b>Ozan Kaymak</b> and <b>Eren Dönmez</b><br />Supervised by <b>Dr. Birkan Yılmaz</b></p>
+        </section>
+        <p class="small">A working prototype, tested on real data from Testnet4, Bitcoin’s test network. Chaining the proofs is at an early stage. Sizes are from our report in 2025.</p>
+      </main>
+    </div>
+  </body>
+</html>
