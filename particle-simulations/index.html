@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Particle Simulations · Ömer Faruk Ünal</title>
+    <meta name="description" content="Molecular communication: sending messages with drifting molecules instead of radio waves." />
+    <meta name="author" content="Ömer Faruk Ünal" />
+    <meta name="theme-color" content="#0c2f2e" />
+    <link rel="canonical" href="https://omerfarukunal.com/particle-simulations/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://omerfarukunal.com/particle-simulations/" />
+    <meta property="og:title" content="Particle Simulations · Ömer Faruk Ünal" />
+    <meta property="og:description" content="Molecular communication: sending messages with drifting molecules instead of radio waves." />
+    <meta property="og:image" content="https://omerfarukunal.com/assets/og/particle-simulations.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <script type="module" src="/src/clips.js"></script>
+  </head>
+  <body class="theme-particles">
+    <div class="page">
+      <a class="back" href="/">Ömer Faruk Ünal</a>
+      <header class="page__head">
+        <div>
+          <h1>Particle Simulations</h1>
+          <p>Molecular communication: sending messages with drifting molecules instead of radio waves.</p>
+        </div>
+        <a class="button" href="https://github.com/omerfaunal/Particle-Based-Simulations">See it on GitHub</a>
+      </header>
+
+      <main>
+        <img class="wide cover" src="/assets/particles/molecules.webp" alt="Two kinds of molecules drifting towards a round receiver" width="1600" height="760" />
+
+        <p class="note">Boğaziçi University, supervised by <b>Dr. Birkan Yılmaz</b></p>
+
+        <section class="split split--top">
+          <div class="text">
+            <h2>A message in a drop of liquid</h2>
+            <p>Radio struggles between machines thousands of times smaller than a grain of sand. Living cells solved this long ago: one releases molecules, they drift, and another one catches them. A burst is a one. Silence is a zero.</p>
+          </div>
+          <div class="text">
+            <h2>The trouble with drifting</h2>
+            <p>Molecules have no sense of direction. Some arrive late, land in the middle of the next bit, and turn a zero into a one. So I tried sending two kinds in turn. The receiver only listens for one at a time, and the latecomers stop counting.</p>
+          </div>
+        </section>
+
+        <section class="block--far">
+          <h2 class="title">Watch it say HELLO</h2>
+          <p class="para">Five letters make forty bits. A 1 is a burst of 800 molecules, each on its own random walk. A 0 is silence.</p>
+          <button class="button button--quiet" type="button" data-clips-toggle hidden>Pause</button>
+          <div class="lanes">
+            <section>
+              <video class="wide" data-clip src="/assets/particles/one-kind.mp4" poster="/assets/particles/one-kind.webp" width="800" height="608" muted loop playsinline controls preload="none" aria-label="One kind of molecule drifting to the receiver, and the bits it reads"></video>
+              <h3>One kind of molecule</h3>
+              <p>The late ones pile up. Wrong bits are marked in yellow.</p>
+              <p class="lanes__reads">It reads <b style="color: #ffd84d">LE?no</b></p>
+            </section>
+            <section>
+              <video class="wide" data-clip src="/assets/particles/two-kinds.mp4" poster="/assets/particles/two-kinds.webp" width="800" height="608" muted loop playsinline controls preload="none" aria-label="Two kinds of molecule drifting to the receiver, and the bits it reads"></video>
+              <h3>Two kinds, taking turns</h3>
+              <p>The same word, sent at the same speed.</p>
+              <p class="lanes__reads">It reads <b style="color: #6eebdc">HELLO</b></p>
+            </section>
+          </div>
+        </section>
+
+        <section class="split split--top">
+          <div class="text">
+            <h2>How it did</h2>
+            <p>In my first simulations, taking turns seemed to beat even Hamming codes, the classic way to correct errors, without adding a single extra bit.</p>
+          </div>
+          <div class="text">
+            <h2>Also in there</h2>
+            <p>Molecules spreading in two and three dimensions, checked against the theory, and π worked out by dropping needles on the floor.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

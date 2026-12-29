@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accelerated GPU Flow Solver · Ömer Faruk Ünal</title>
+    <meta name="description" content="The maths of plasma and shock waves, reworked until it fit a GPU. A physics solver in C++ and CUDA." />
+    <meta name="author" content="Ömer Faruk Ünal" />
+    <meta name="theme-color" content="#0b0916" />
+    <link rel="canonical" href="https://omerfarukunal.com/gpu-flow-solver/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://omerfarukunal.com/gpu-flow-solver/" />
+    <meta property="og:title" content="Accelerated GPU Flow Solver · Ömer Faruk Ünal" />
+    <meta property="og:description" content="The maths of plasma and shock waves, reworked until it fit a GPU. A physics solver in C++ and CUDA." />
+    <meta property="og:image" content="https://omerfarukunal.com/assets/og/gpu-flow-solver.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles/site.css" />
+    <script type="module" src="/src/clips.js"></script>
+  </head>
+  <body class="theme-gpu">
+    <div class="page">
+      <a class="back" href="/">Ömer Faruk Ünal</a>
+      <header class="page__head">
+        <div>
+          <h1>Accelerated GPU Flow Solver</h1>
+          <p>I took the maths of plasma and shock waves and reworked it until it fit a GPU.</p>
+        </div>
+      </header>
+
+      <main>
+        <video class="wide" data-clip src="/assets/gpu/reel.mp4" poster="/assets/gpu/reel.webp" width="1600" height="800" muted loop playsinline controls preload="none" aria-label="Magnetised plasma breaking into shocks, two blasts in a magnetic field, and a shock wave rolling up a bubble"></video>
+
+        <section class="credit" aria-label="Where and with whom">
+          <img src="/assets/logos/cambridge-wide.webp" alt="University of Cambridge" width="1022" height="220" />
+          <p>Cavendish Laboratory<br />Supervised by <b>Dr. Philip Blakely</b> and <b>Prof. Hrvoje Jasak</b></p>
+        </section>
+
+        <section class="block--far">
+          <h2 class="title--big">Thousands of threads, mostly waiting</h2>
+          <p class="para">Plasma is heavy. Every point in space carries nine equations, all tangled together, and one thread needed 230 registers just to keep track of them. A processor on the GPU has a fixed number of registers, so only one group of threads fit. Whenever that group waited for a result, everything waited.</p>
+          <!-- 65,536 registers in all; a group of 256 threads takes 256 times what one thread needs -->
+          <figure class="registers">
+            <div class="registers__bar">
+              <div class="registers__group" style="--share: 89.84%"><b>256 threads</b>230 registers each</div>
+            </div>
+            <figcaption>All the registers of one GPU processor, before. The striped part is too small for a second group.</figcaption>
+          </figure>
+          <p class="para">There is an easy way out: tell the compiler to use fewer registers. It does, and quietly moves the rest to memory that is far slower. Push it further and the whole solver gets slower than when you started. So I left the compiler alone and changed the maths.</p>
+        </section>
+
+        <div class="moves">
+          <section class="move">
+            <div>
+              <h3>Solve the walls, not the cells</h3>
+              <p>Fluid moves through the walls between cells. The natural way is to let each cell work out both of its walls, but neighbours share a wall, so everything was solved twice. I gave the threads the walls instead. The cells only have to add up what came through.</p>
+            </div>
+            <div>
+              <p class="label">Before: every cell solves both of its walls</p>
+              <div class="cells cells--each" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p class="label">After: every wall is solved once</p>
+              <div class="cells cells--shared" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </section>
+
+          <section class="move">
+            <div>
+              <h3>Bend the formula to the hardware</h3>
+              <p>A GPU can multiply and add in a single instruction, with nothing to store in between. The textbook formula hides that. I rearranged it so that each of the nine equations collapses into three instructions.</p>
+            </div>
+            <div>
+              <p class="label">The textbook</p>
+              <p class="formula" role="img" aria-label="F equals S R F L minus S L F R plus S L S R delta U, all divided by S R minus S L"><i>F</i> = <span class="formula__fraction"><span><i>S</i><sub>R</sub><i>F</i><sub>L</sub> − <i>S</i><sub>L</sub><i>F</i><sub>R</sub> + <i>S</i><sub>L</sub><i>S</i><sub>R</sub>Δ<i>U</i></span><span><i>S</i><sub>R</sub> − <i>S</i><sub>L</sub></span></span></p>
+              <p class="label">For the GPU: one instruction per colour</p>
+              <p class="formula" role="img" aria-label="F equals a times F L plus, in brackets, b times F R plus, in brackets, c times delta U"><i>F</i> = <span class="c1"><i>a</i>·<i>F</i><sub>L</sub> + (</span><span class="c2"><i>b</i>·<i>F</i><sub>R</sub> + (</span><span class="c3"><i>c</i>·Δ<i>U</i></span><span class="c2">)</span><span class="c1">)</span></p>
+              <small><i>a</i>, <i>b</i> and <i>c</i> come from the wave speeds, worked out once and shared by all nine equations.</small>
+            </div>
+          </section>
+
+          <section class="move">
+            <div>
+              <h3>Let numbers die young</h3>
+              <p>A value holds its register from the moment it is born until the last time it is used. I reordered the calculation so that values turn up as late as possible, and are gone as soon as they have done their job.</p>
+            </div>
+            <div>
+              <p class="label">Before: everything stays alive</p>
+              <div class="lives">
+                <div><span>Both sides</span><span class="lives__track"><i style="--from: 0%; --for: 72%; --c: var(--orange)"></i></span></div>
+                <div><span>Wave speeds</span><span class="lives__track"><i style="--from: 10%; --for: 90%; --c: var(--pink)"></i></span></div>
+                <div><span>Fluxes</span><span class="lives__track"><i style="--from: 16%; --for: 84%; --c: var(--violet)"></i></span></div>
+              </div>
+              <p class="label">After: born late, gone early</p>
+              <div class="lives">
+                <div><span>Both sides</span><span class="lives__track"><i style="--from: 0%; --for: 26%; --c: var(--orange)"></i></span></div>
+                <div><span>Wave speeds</span><span class="lives__track"><i style="--from: 10%; --for: 38%; --c: var(--pink)"></i><i class="thin" style="--from: 48%; --for: 52%; --c: var(--pink)"></i></span></div>
+                <div><span>Fluxes</span><span class="lives__track"><i style="--from: 74%; --for: 26%; --c: var(--violet)"></i></span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="block--far">
+          <h2 class="title--big">Twice the threads, same chip</h2>
+          <figure class="registers">
+            <div class="registers__bar">
+              <div class="registers__group" style="--share: 47.66%"><b>256 threads</b>122 registers each</div>
+              <div class="registers__group" style="--share: 47.66%"><b>256 threads</b>122 registers each</div>
+            </div>
+            <figcaption>The same processor, after. Two groups fit, nothing spills into slow memory, and while one waits the other computes.</figcaption>
+          </figure>
+        </section>
+
+        <section class="split split--top">
+          <div class="text">
+            <h2>Useful beyond plasma</h2>
+            <p>None of this is tied to one kind of physics. Any heavy GPU code that spends its time waiting can be reworked the same way, and it stays plain C++ and CUDA.</p>
+          </div>
+          <div class="text">
+            <h2>Harder physics, happier GPU</h2>
+            <p>You would expect harder physics to favour the CPU. It went the other way: adding the magnetic field slowed the CPU down more than it slowed the GPU.</p>
+          </div>
+        </section>
+
+        <section class="block--far">
+          <h2 class="title">Straight out of the solver</h2>
+          <div class="results">
+            <figure>
+              <img src="/assets/gpu/orszag-tang.webp" alt="Density in the Orszag–Tang vortex, crossed by sharp shocks" width="900" height="900" loading="lazy" />
+              <figcaption><b>Orszag–Tang vortex</b>Smooth plasma breaking into shocks.</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/gpu/rotor.webp" alt="Pressure around a spinning magnetised disc" width="900" height="900" loading="lazy" />
+              <figcaption><b>Magnetic rotor</b>A spinning disc, braked by its own field.</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/gpu/blast-3d.webp" alt="A three-dimensional blast wave with slices on the walls" width="900" height="900" loading="lazy" />
+              <figcaption><b>Blast in 3D</b>An explosion inside a magnetic field.</figcaption>
+            </figure>
+          </div>
+          <p class="small">Finite volumes with SLIC, HLL, HLLC and HLLD, on one core, on a cluster with MPI, or on NVIDIA GPUs. Tested and profiled on Cambridge’s CSD3 supercomputer.</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

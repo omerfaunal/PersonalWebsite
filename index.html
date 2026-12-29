@@ -3,27 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Omer Faruk Unal – Software Engineer · Cambridge</title>
-    <meta name="description" content="Omer Faruk Unal is a software engineer and MPhil student in Scientific Computing at the University of Cambridge, working on high-performance computing, numerical methods and backend systems." />
-    <meta name="author" content="Omer Faruk Unal" />
-    <meta name="theme-color" content="#F7F4EE" />
+    <title>Ömer Faruk Ünal · Software Engineer</title>
+    <meta name="description" content="Ömer Faruk Ünal (Omer Faruk Unal) is a software engineer in high-performance computing and low-latency systems, with an MPhil in Scientific Computing from the University of Cambridge." />
+    <meta name="author" content="Ömer Faruk Ünal" />
+    <meta name="theme-color" content="#dce8f5" />
+    <link rel="canonical" href="https://omerfarukunal.com/" />
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Omer Faruk Unal – Software Engineer" />
-    <meta property="og:description" content="Software engineer and MPhil student in Scientific Computing at the University of Cambridge." />
-    <meta property="og:image" content="/assets/photo.jpeg" />
+    <meta property="og:url" content="https://omerfarukunal.com/" />
+    <meta property="og:title" content="Ömer Faruk Ünal · Software Engineer" />
+    <meta property="og:description" content="Ömer Faruk Ünal (Omer Faruk Unal) is a software engineer in high-performance computing and low-latency systems, with an MPhil in Scientific Computing from the University of Cambridge." />
+    <meta property="og:image" content="https://omerfarukunal.com/assets/photo.jpeg" />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles/site.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": "Omer Faruk Unal",
+        "name": "Ömer Faruk Ünal",
+        "alternateName": "Omer Faruk Unal",
+        "url": "https://omerfarukunal.com/",
         "jobTitle": "Software Engineer",
         "email": "mailto:omerfaunal@outlook.com",
-        "image": "/assets/photo.jpeg",
+        "image": "https://omerfarukunal.com/assets/photo.jpeg",
         "alumniOf": [
           { "@type": "CollegeOrUniversity", "name": "University of Cambridge" },
           { "@type": "CollegeOrUniversity", "name": "Boğaziçi University" }
@@ -36,296 +41,154 @@
     </script>
   </head>
   <body>
+    <div class="home">
+      <div class="cv">
+        <header>
+          <img class="cv__photo" src="/assets/photo.jpeg" alt="Ömer Faruk Ünal" width="467" height="394" />
+          <h1>Ömer Faruk Ünal</h1>
+          <p class="cv__role">Software engineer in high-performance computing and low-latency systems.</p>
+          <nav class="cv__contact" id="contact" aria-label="Contact">
+            <a href="mailto:omerfaunal@outlook.com">Email</a>
+            <a href="https://linkedin.com/in/omerfaunal" rel="me">LinkedIn</a>
+            <a href="https://github.com/omerfaunal" rel="me">GitHub</a>
+          </nav>
+        </header>
 
-    <!-- ─── Navigation ─── -->
-    <div class="nav-wrap">
-      <nav class="nav-island" aria-label="Main">
-        <a href="#hero" class="nav-logo" aria-label="Omer Faruk Unal, home">OFU</a>
-        <ul class="nav-links">
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact" class="nav-link--cta">Contact</a></li>
-        </ul>
-        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
-    </div>
-    <div class="nav-drawer" id="nav-drawer">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <div class="nav-overlay" id="nav-overlay"></div>
-
-    <main>
-      <!-- ─── HERO ─── -->
-      <section id="hero" class="hero-section">
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero-inner">
-          <div class="hero-text">
-            <h1 class="hero-headline">
-              <span class="hero-name" id="hero-name-source">Omer Faruk Unal.</span>
-              <canvas id="name-canvas" class="hero-name-canvas" aria-hidden="true"></canvas>
-              <span class="hero-role">Software <em>Engineer.</em></span>
-            </h1>
-            <p class="hero-tagline">
-              I build low-latency systems, tackle hard numerical problems, and ship products people actually use.
-            </p>
-            <div class="hero-cta">
-              <a href="#experience" class="btn btn--primary">View work</a>
-              <a href="#contact" class="btn btn--ghost">Get in touch</a>
-            </div>
+        <section class="cv__section" id="experience">
+          <div class="cv__heading">
+            <h2>Experience</h2>
+            <a class="cv__more" href="/experience/" aria-label="Read more about my experience">Read more</a>
           </div>
-          <div class="hero-visual">
-            <div class="hero-photo">
-              <img src="/assets/photo.jpeg" alt="Omer Faruk Unal" width="467" height="394" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ─── EXPERIENCE ─── -->
-      <section id="experience" class="page-section">
-        <div class="section-inner">
-          <header class="section-header">
-            <p class="section-eyebrow">01 · Where I've worked</p>
-            <h2 class="section-title">Experience</h2>
-          </header>
-
-          <div class="cards">
-            <article class="card reveal">
-              <div class="card__head">
-                <img class="card__logo" src="/assets/workmate.svg" alt="" width="40" height="40" loading="lazy" />
-                <div class="card__heading">
-                  <h3 class="card__title">Software Engineer</h3>
-                  <p class="card__org">WorkmateLabs</p>
-                </div>
-                <p class="card__meta">Jun 2024 – Sep 2025<span>New York (Remote)</span></p>
+          <article class="entry">
+            <div class="entry__logo"><img src="/assets/logos/workmate.svg" alt="Workmate" width="46" height="30" /></div>
+            <div class="entry__text">
+              <div class="entry__top">
+                <h3>WorkmateLabs</h3>
+                <span class="entry__when">2024 to 2025</span>
               </div>
-              <p class="card__body">Founding engineer at a VC-backed startup backed by <strong>Kleiner Perkins, OpenAI Startup Fund and Greylock Partners</strong>. Owned the full pipeline from prototype to production launch.</p>
-              <ul class="card__bullets">
-                <li>Designed and deployed LLM-based services with production APIs, monitoring, logging, and CI/CD</li>
-                <li>Architected backend systems on GCloud using Python, TypeScript, Next.js, LangChain, and Braintrust</li>
-              </ul>
-              <ul class="tags">
-                <li>LLM</li><li>TypeScript</li><li>Python</li><li>GCloud</li><li>CI/CD</li><li>Braintrust</li><li>PostgreSQL</li><li>Next.js</li>
-              </ul>
-            </article>
-
-            <article class="card reveal">
-              <div class="card__head">
-                <img class="card__logo" src="/assets/invent.svg" alt="" width="40" height="40" loading="lazy" />
-                <div class="card__heading">
-                  <h3 class="card__title">Software Engineer</h3>
-                  <p class="card__org"><a href="https://www.inventanalytics.com" target="_blank" rel="noopener">Invent Analytics</a></p>
-                </div>
-                <p class="card__meta">Jun 2022 – May 2024<span>Istanbul, Türkiye</span></p>
-              </div>
-              <p class="card__body">Built cost-efficient, scalable data pipelines for ML workflows on large-scale retail time-series data. Translated business requirements into statistical models with data scientists.</p>
-              <ul class="card__bullets">
-                <li>Engineered statistical features (seasonality, promotions, outliers), reaching ~98% forecast accuracy</li>
-                <li>Productionised models behind REST APIs with Docker, PostgreSQL, Node.js, and AWS</li>
-              </ul>
-              <ul class="tags">
-                <li>PySpark</li><li>Databricks</li><li>Python</li><li>AWS</li><li>Docker</li><li>Backend</li>
-              </ul>
-            </article>
-
-            <article class="card reveal">
-              <div class="card__head">
-                <img class="card__logo" src="/assets/uni_cam.jpg" alt="" width="40" height="40" loading="lazy" />
-                <div class="card__heading">
-                  <h3 class="card__title">Teaching Assistant</h3>
-                  <p class="card__org"><a href="https://www.cam.ac.uk" target="_blank" rel="noopener">University of Cambridge</a></p>
-                </div>
-                <p class="card__meta">Ongoing<span>Cambridge, UK</span></p>
-              </div>
-              <p class="card__body">TA for several university courses including computational physics. Teaching, marking, grading, and running help sessions for complex problem sets.</p>
-              <ul class="tags">
-                <li>Computational Physics</li><li>Statistical Physics</li><li>Statistics</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ─── PROJECTS ─── -->
-      <section id="projects" class="page-section page-section--alt">
-        <div class="section-inner">
-          <header class="section-header">
-            <p class="section-eyebrow">02 · What I've built</p>
-            <h2 class="section-title">Projects</h2>
-          </header>
-
-          <div class="projects">
-            <article class="project project--wide reveal">
-              <a class="project__media" href="https://buffquant.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <img src="/assets/buffquant.webp" alt="" width="900" height="554" loading="lazy" />
-              </a>
-              <div class="project__text">
-                <p class="project__label">Fintech · AI platform</p>
-                <h3 class="project__title"><a href="https://buffquant.com" target="_blank" rel="noopener">BuffQuant</a></h3>
-                <p class="project__body">I wanted to invest. Didn't have time, so I followed YouTube finance channels. Then I realised I was analysing the analysers more than they analysed companies. Classic engineer move: when in doubt, <strong>overengineer the problem until it becomes a thesis</strong>.</p>
-                <p class="project__body">It started as rage-coding. Three months, a massive database, mild insomnia, and unexpected expertise in YouTube API rate limits later, it ended as a fintech platform.</p>
-                <ul class="tags">
-                  <li>Python</li><li>TypeScript</li><li>LLM</li><li>NLP</li><li>AI Pipeline</li><li>Full-Stack</li>
-                </ul>
-                <a class="project__link" href="https://buffquant.com" target="_blank" rel="noopener">buffquant.com ↗</a>
-              </div>
-            </article>
-
-            <article class="project project--wide reveal">
-              <div class="project__media">
-                <video src="/assets/animation.mp4" poster="/assets/animation-poster.webp" width="800" height="572" autoplay muted loop playsinline preload="none" aria-label="Fluid simulation output"></video>
-              </div>
-              <div class="project__text">
-                <p class="project__label">C++ · HPC · Research</p>
-                <h3 class="project__title">High-Performance Computing</h3>
-                <p class="project__body">Research-driven projects in numerical methods and parallel computing, pushing simulation performance to its limits.</p>
-                <ul class="card__bullets">
-                  <li>GPU-accelerated Euler equation solvers (CUDA), benchmarking compute vs. memory transfer overhead</li>
-                  <li>Distributed algorithms with MPI, with strong/weak scaling analysis on multi-core clusters</li>
-                  <li>SLIC method low-latency optimisation via compiler intrinsics and memory layout restructuring</li>
-                </ul>
-                <ul class="tags">
-                  <li>C++</li><li>CUDA</li><li>MPI</li><li>Parallel Computing</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="project reveal">
-              <a class="project__media" href="https://github.com/omerfaunal/Particle-Based-Simulations" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <img src="/assets/pbs.webp" alt="" width="900" height="495" loading="lazy" />
-              </a>
-              <div class="project__text">
-                <p class="project__label">Physics simulation</p>
-                <h3 class="project__title"><a href="https://github.com/omerfaunal/Particle-Based-Simulations" target="_blank" rel="noopener">Particle-Based Simulations</a></h3>
-                <p class="project__body">A collection of interactive particle-based simulations exploring fluid dynamics, gravity, and emergent behaviour, built to visualise complex physical phenomena in real time.</p>
-                <ul class="tags">
-                  <li>C++</li><li>OpenGL</li><li>Physics</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="project reveal">
-              <a class="project__media project__media--contain" href="https://github.com/ozankaymak/bitcoin-consensus-proof" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <img src="/assets/btc.webp" alt="" width="900" height="900" loading="lazy" />
-              </a>
-              <div class="project__text">
-                <p class="project__label">Blockchain consensus</p>
-                <h3 class="project__title"><a href="https://github.com/ozankaymak/bitcoin-consensus-proof" target="_blank" rel="noopener">Bitcoin Consensus Proof</a></h3>
-                <p class="project__body">An implementation and formal verification of the Bitcoin consensus algorithm, demonstrating the cryptographic underpinnings and distributed consensus mechanism of the protocol.</p>
-                <ul class="tags">
-                  <li>Distributed Systems</li><li>Cryptography</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="project reveal">
-              <a class="project__media" href="https://github.com/omerfaunal/BuRegistApp" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <img src="/assets/buregist.webp" alt="" width="900" height="677" loading="lazy" />
-              </a>
-              <div class="project__text">
-                <p class="project__label">Registration system</p>
-                <h3 class="project__title"><a href="https://github.com/omerfaunal/BuRegistApp" target="_blank" rel="noopener">BuRegist</a></h3>
-                <p class="project__body">A course registration system designed for university scale. Handles complex prerequisites, quota management, and conflict detection with a clean, user-friendly interface.</p>
-                <ul class="tags">
-                  <li>Flutter</li><li>Dart</li><li>Firebase</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ─── EDUCATION ─── -->
-      <section id="education" class="page-section">
-        <div class="section-inner">
-          <header class="section-header">
-            <p class="section-eyebrow">03 · Academic journey</p>
-            <h2 class="section-title">Education</h2>
-          </header>
-
-          <div class="cards cards--two">
-            <article class="card reveal">
-              <div class="card__head">
-                <img class="card__logo" src="/assets/uni_cam.jpg" alt="" width="40" height="40" loading="lazy" />
-                <div class="card__heading">
-                  <h3 class="card__title">MPhil in Scientific Computing</h3>
-                  <p class="card__org"><a href="https://www.cam.ac.uk" target="_blank" rel="noopener">University of Cambridge</a></p>
-                </div>
-                <p class="card__meta">2025 – 2026</p>
-              </div>
-              <p class="card__body">Graduated with <strong>Distinction</strong>. Fully funded <strong>Cambridge Trust Scholar</strong>. Research in numerical methods, HPC, advanced simulation, and C++.</p>
-              <ul class="tags">
-                <li>HPC</li><li>Numerical Methods</li><li>C++</li><li>Simulation</li>
-              </ul>
-            </article>
-
-            <article class="card reveal">
-              <div class="card__head">
-                <img class="card__logo" src="/assets/boun.svg" alt="" width="40" height="40" loading="lazy" />
-                <div class="card__heading">
-                  <h3 class="card__title">BSc Physics &amp; Computer Engineering</h3>
-                  <p class="card__org"><a href="https://www.boun.edu.tr/en" target="_blank" rel="noopener">Boğaziçi University</a></p>
-                </div>
-                <p class="card__meta">2019 – 2024</p>
-              </div>
-              <p class="card__body">Double major, graduated with <strong>High Honors</strong>. Computer Engineering <strong>(GPA 3.83/4.0)</strong> and Physics <strong>(GPA 3.67/4.0)</strong> at one of Türkiye's most selective universities.</p>
-              <ul class="tags">
-                <li>Physics</li><li>Computer Engineering</li><li>Mathematics</li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="subgrid">
-            <div class="reveal">
-              <h3 class="subhead">Awards</h3>
-              <ul class="awards">
-                <li><span class="awards__year">2025</span><span><strong>Cambridge Trust Scholar</strong>Fully funded MPhil scholarship at Cambridge</span></li>
-                <li><span class="awards__year">2019</span><span><strong>YKS: 16th of 2.5 million</strong>National university entrance exam</span></li>
-                <li><span class="awards__year">2019</span><span><strong>Turkish Programming Contest</strong>5th place among 56 teams, team of 3</span></li>
-                <li><span class="awards__year">2017–18</span><span><strong>National Math Olympiad</strong>Silver medal, two years running</span></li>
+              <p>Software Engineer</p>
+              <ul>
+                <li>Founding engineer. Owned the full pipeline from prototype to production launch</li>
+                <li>Designed and deployed LLM-based services with production APIs, monitoring, logging and CI/CD</li>
               </ul>
             </div>
-            <div class="reveal">
-              <h3 class="subhead">Core competencies</h3>
-              <ul class="tags tags--lg">
-                <li>Systems &amp; HPC</li><li>Low-Latency C++</li><li>Mathematical Modelling</li>
-                <li>Numerical Methods</li><li>Data &amp; ML Pipelines</li><li>Full-Stack Engineering</li>
-                <li>Distributed Computing</li><li>Algorithm Design</li><li>GPU Computing (CUDA)</li>
-                <li>Cloud (AWS, GCloud)</li>
+          </article>
+
+          <article class="entry">
+            <div class="entry__logo"><img src="/assets/logos/invent.svg" alt="Invent Analytics" width="76" height="16" /></div>
+            <div class="entry__text">
+              <div class="entry__top">
+                <h3>Invent Analytics</h3>
+                <span class="entry__when">2022 to 2024</span>
+              </div>
+              <p>Software Engineer</p>
+              <ul>
+                <li>Built cost-efficient, scalable data pipelines for ML on large-scale retail time-series data</li>
+                <li>Engineered statistical features, reaching ~98% forecast accuracy</li>
               </ul>
             </div>
-          </div>
-        </div>
-      </section>
+          </article>
 
-      <!-- ─── CONTACT ─── -->
-      <section id="contact" class="page-section page-section--dark">
-        <div class="section-inner contact">
-          <div class="contact__intro">
-            <p class="section-eyebrow">04 · Get in touch</p>
-            <h2 class="contact__title">Let's talk.</h2>
-            <p class="contact__sub">Whether it's a job opportunity or a collaboration, I'm happy to hear from you.</p>
-          </div>
-          <ul class="contact__list">
-            <li><a href="mailto:omerfaunal@outlook.com"><span>Email</span>omerfaunal@outlook.com<i aria-hidden="true">→</i></a></li>
-            <li><a href="https://linkedin.com/in/omerfaunal" target="_blank" rel="noopener me"><span>LinkedIn</span>in/omerfaunal<i aria-hidden="true">↗</i></a></li>
-            <li><a href="https://github.com/omerfaunal" target="_blank" rel="noopener me"><span>GitHub</span>omerfaunal<i aria-hidden="true">↗</i></a></li>
+          <article class="entry">
+            <div class="entry__logo"><img src="/assets/logos/cambridge.webp" alt="" width="47" height="54" /></div>
+            <div class="entry__text">
+              <div class="entry__top">
+                <h3>University of Cambridge</h3>
+                <span class="entry__when">Ongoing</span>
+              </div>
+              <p>Teaching Assistant</p>
+              <ul>
+                <li>Several university courses, including computational physics</li>
+              </ul>
+            </div>
+          </article>
+        </section>
+
+        <section class="cv__section" id="education">
+          <h2>Education</h2>
+          <article class="entry">
+            <div class="entry__logo"><img src="/assets/logos/cambridge.webp" alt="" width="47" height="54" /></div>
+            <div class="entry__text">
+              <div class="entry__top">
+                <h3>University of Cambridge</h3>
+                <span class="entry__when">2025 to 2026</span>
+              </div>
+              <p>MPhil in Scientific Computing</p>
+              <ul>
+                <li>Distinction</li>
+                <li>Fully funded Cambridge Trust Scholar</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry__logo"><img class="logo--blend" src="/assets/logos/bogazici.svg" alt="" width="60" height="60" /></div>
+            <div class="entry__text">
+              <div class="entry__top">
+                <h3>Boğaziçi University</h3>
+                <span class="entry__when">2019 to 2024</span>
+              </div>
+              <p>BSc Physics and Computer Engineering</p>
+              <ul>
+                <li>Double major, High Honors</li>
+                <li>GPA 3.83 out of 4</li>
+              </ul>
+            </div>
+          </article>
+        </section>
+
+        <details class="awards">
+          <summary>Awards</summary>
+          <ul>
+            <li>16th of 2.5 million in the national university exam, 2019</li>
+            <li>5th of 56 teams in the Turkish Programming Contest, 2019</li>
+            <li>Silver medal in the National Math Olympiad, 2017 and 2018</li>
           </ul>
+        </details>
+      </div>
+
+      <main class="work" id="projects">
+        <h2>Projects</h2>
+
+        <a class="project project--lead" href="/pocket-winter/">
+          <img class="wide" src="/assets/pocket-winter/istanbul-cat.webp" alt="A cat in a red Santa hat looking over a snowy little Istanbul with its tower, ferry and lit windows" width="2000" height="1140" srcset="/assets/pocket-winter/istanbul-cat-1000.webp 1000w, /assets/pocket-winter/istanbul-cat.webp 2000w" sizes="(min-width: 1100px) 60vw, 100vw" />
+          <h3>Pocket Winter</h3>
+          <p>Whole cities inside snow globes. Shake one and it snows. Step inside and wander the streets at night. Then build your own and send it to someone you love.</p>
+        </a>
+
+        <a class="project project--row" href="/pocket-winter-mac/">
+          <img src="/assets/pocket-winter-mac/cat.webp" alt="A cat in a red hat sitting on a snowy window, next to a snow globe of Istanbul" width="1200" height="630" loading="lazy" />
+          <div>
+            <h3>Pocket Winter for Mac</h3>
+            <p>A snow globe on your desktop, from your loved ones.</p>
+          </div>
+        </a>
+
+        <div class="projects">
+          <a class="project" href="/year-trace/">
+            <div class="project__mat"><img src="/assets/year-trace/cards-small.webp" alt="Year Trace cards" width="600" height="375" loading="lazy" /></div>
+            <h3>Year Trace</h3>
+            <p>Your whole year as a one-minute film, drawn in one line.</p>
+          </a>
+          <a class="project" href="/buffquant/">
+            <img class="project__pic" src="/assets/buffquant/paypal.webp" alt="PayPal fell 31.6 percent while videos about it were mostly positive or neutral" width="1400" height="840" loading="lazy" />
+            <h3>BuffQuant</h3>
+            <p>Who actually beats the market? AI puts finance YouTube to the test.</p>
+          </a>
+          <a class="project" href="/gpu-flow-solver/">
+            <img class="project__pic" src="/assets/gpu/plasma.webp" alt="Shock waves tearing through a swirl of magnetised plasma" width="1600" height="800" loading="lazy" />
+            <h3>Accelerated GPU Flow Solver</h3>
+            <p>The maths of plasma and shock waves, reworked until it fit a GPU. A physics solver in C++ and CUDA.</p>
+            <p class="project__by">Supervised by <span class="name">Dr. Philip Blakely</span> and <span class="name">Prof. Hrvoje Jasak</span></p>
+          </a>
+          <a class="project" href="/particle-simulations/">
+            <img class="project__pic" src="/assets/particles/molecules.webp" alt="Two kinds of molecules drifting towards a round receiver" width="1600" height="960" loading="lazy" />
+            <h3>Particle Simulations</h3>
+            <p>Molecular communication: sending messages with drifting molecules instead of radio waves.</p>
+            <p class="project__by">Supervised by Dr. Birkan Yılmaz</p>
+          </a>
         </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>&copy; 2026 Omer Faruk Unal</p>
-      <p class="site-footer__tagline">Built with curiosity &amp; too much tea.</p>
-    </footer>
-
-    <script type="module" src="/src/main.js"></script>
+      </main>
+    </div>
   </body>
 </html>
